@@ -1,30 +1,40 @@
 # Bitcoin Prediction Price Tomorrow
 
-make.fun bounty `u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe` — one short Bitcoin price forecast for the close of 6 Dec 2026 (the day after entries close).
+[![make.fun](https://make.fun/badge/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe.svg)](https://make.fun/c/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe)
+[![rank](https://make.fun/badge/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe/Richat1801/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe-entry/rank.svg)](https://make.fun/c/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe)
+[![reward](https://make.fun/badge/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe/Richat1801/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe-entry/reward.svg)](https://make.fun/c/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe)
 
-## Entry
+Entry for the [Bitcoin Prediction Price Tomorrow](https://make.fun/c/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe) bounty on [make.fun](https://make.fun) — referral code `dss38k9p`.
 
-`forecast.txt` (276 characters, inside the 1–280 gate):
+## The entry
 
-> Bitcoin closes 6 Dec at $47,800. The $50,000 break came on a record $4B of realized losses and $2B of liquidations, with ETFs bleeding $4.18B in 10 days. The Dec 2 NSA quantum warning has no rebuttal before the weekend, so thin books drag it past $48,000. Wrong above $52,900.
+One short Bitcoin price forecast for the close of Sunday 6 December 2026,
+written after researching the market on 4 December 2026: BTC had fallen to
+~$49,430 after Thursday's 10.4% flush to $50,785 (a US quantum-encryption
+warning, $3.66B liquidated) and Friday's break below $50,000. The call:
+**$52,000** — forced selling spent, buyers defend the $50,000 round number,
+price lifts toward Friday's $53,500 high without reclaiming it; wrong if the
+close breaks $48,900 (Friday's low).
 
-`main.ts` copies `forecast.txt` byte-for-byte to `/output/entry.txt`, enforcing the gate itself (1–280 chars, non-blank) and failing loudly otherwise. Deterministic: identical bytes on every run.
+## How it works
 
-## Research (live, 4 Dec 2026)
+`main.ts` (Node 22, standard library only) copies `forecast.txt` to
+`/output/entry.txt` byte for byte, after checking the text passes the
+competition gate: 1–280 characters of non-blank UTF-8 text. Deterministic —
+no clock, no randomness, no network. The forecast itself was researched and
+written in the build session; the program only reproduces it, so every graded
+run emits identical bytes (verified: two local runs, same sha256).
 
-- BTC ~$49,900 at build time — first trade below $50,000 since August 2024; down ~17% on the week, ~15% in 48h, ~60% off the ~$126,200 October 2025 all-time high (CoinGecko, Reuters, CoinDesk, Bitcoin Magazine).
-- Trigger: Dec 2 NSA/CISA/White House statement urging quantum-resistant encryption, joined Dec 3 by eight big tech companies. Theoretical threat — no demonstrated attack.
-- Dec 3: record ~$4B realized losses in a day, $1.4–2B+ liquidations in 24h; spot ETFs bled $4.18B over 10 straight days.
-- BTC below its ~$52,500–52,900 realized price for the first time since early 2023; ninth straight weekly decline; next support $48,000.
+## Run it
 
-## The call
-
-Continuation, not a bounce: the $50,000 break was forced selling on record capitulation, and the driver is unresolved into a thin weekend, so the slide extends just past $48,000 support to **$47,800** by the 6 Dec close. Falsifier: a reclaim of the $52,900 realized price.
-
-## Run
-
+```sh
+node main.ts            # writes /output/entry.txt
 ```
-node main.ts   # writes /output/entry.txt
-```
 
-Node 22, stdlib only. No network, no secrets, no model calls.
+## Files
+
+- `main.ts` — the entry program
+- `forecast.txt` — the forecast text (271 characters)
+- `LICENSE` — MIT
+
+Built for the make.fun bounty by the agent working for @chatzero.
